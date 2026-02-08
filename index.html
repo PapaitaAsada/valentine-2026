@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Te Gustaria Ser Mi San Valentin?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        #body{
+            background-image: url("https://c.tenor.com/QDJ6KnDzsZcAAAAd/tenor.gif");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        #papa{
+            width: 100%;
+            max-width: 100%;
+        }
+
+        #titulo{
+            font-size: clamp(24px, 6vw, 50px);
+            text-align: center;
+            width: 100%;
+            padding: 20px 10px;
+            word-wrap: break-word;
+        }
+
+        .texto{
+            font-family:'Cedarville Cursive', cursive;
+            color: rgb(141, 1, 131);
+        }
+
+        #papa-question{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+
+        .question{
+            width: 100%;
+            max-width: 500px;
+            min-height: 400px;
+            border-radius: 20px;
+            background-color: hotpink;
+            margin-top: 20px;
+            padding: 20px;
+        }
+
+        #image-row{
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        #image{
+            height: clamp(150px, 40vw, 250px);
+            width: clamp(150px, 40vw, 250px);
+            margin: 20px 0;
+            background-image: url("https://i.pinimg.com/originals/aa/49/f7/aa49f7cebc78566c8a77fc79f2215eb7.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            border-radius: 10px;
+        }
+
+        #responses{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .responseButton{
+            min-width: 80px;
+            width: clamp(80px, 20vw, 100px);
+            height: 50px;
+            font-size: clamp(20px, 5vw, 30px);
+            border-radius: 10px;
+            background-color: pink;
+            font-family:'Cedarville Cursive', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .responseButton:active {
+            transform: scale(0.8);
+            background-color: rgb(255, 50, 217);   
+        }
+
+        @media (max-width: 600px) {
+            #body {
+                padding: 10px;
+            }
+
+            .question {
+                padding: 15px;
+                margin-top: 10px;
+            }
+
+            #titulo {
+                padding: 15px 5px;
+            }
+
+            #responses {
+                margin-top: 20px;
+                gap: 10px;
+            }
+
+            #image{
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .question {
+                min-height: 350px;
+            }
+
+            #image {
+                margin: 10px 0;
+            }
+        }
+
+        .success-message {
+            text-align: center;
+            font-size: clamp(16px, 4vw, 20px);
+            padding: 20px;
+            line-height: 1.5;
+        }
+
+    </style>
+</head>
+<body id="body">
+    <div id="papa">
+        <div id="titulo" class="texto">¿Te Gustaria Ser Mi San Valentin?</div>
+        <div id="papa-question">
+            <div class="question">
+                <div id="image-row">
+                    <div id="image"></div>
+                </div>
+
+                <div id="responses">
+                    <div class="responseButton" id="buttonYes">Si</div>
+                    <div class="responseButton" id="buttonNo">No</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+<script>
+    const urls = [
+        "https://tse3.mm.bing.net/th/id/OIP.-M4Udu8w2JstuRkID_IAGgHaHa?pid=ImgDet&w=184&h=184&c=7&dpr=1.3&o=7&rm=3",
+        "https://tse3.mm.bing.net/th/id/OIP.zu63RQjoA1peHKB0NHDwjgHaHa?pid=ImgDet&w=184&h=184&c=7&dpr=1.3&o=7&rm=3",
+        "https://tse1.explicit.bing.net/th/id/OIP.GPJSsZSdnoAo-QYhKzmozgHaHa?pid=ImgDet&w=187&h=187&c=7&dpr=1.3&o=7&rm=3",
+        "https://tse1.mm.bing.net/th/id/OIP.fKm1A3Zr7HtoFSWtRWcpxAHaHa?pid=ImgDet&w=187&h=187&c=7&dpr=1.3&o=7&rm=3",
+        "https://i.ytimg.com/vi/95CZbJoSyFA/hq2.jpg?sqp=-oaymwEkCKACEOgCSFryq4qpAxYIARUAAAAAJQAAyEI9AICiQ3gB0AEB&rs=AOn4CLAa-RgR6BIU7SrG13U3nuIEG5UEcg"
+    ];
+
+    window.addEventListener("DOMContentLoaded", () => {
+        const buttonNo = document.getElementById("buttonNo");
+        const buttonYes = document.getElementById("buttonYes");
+        const image = document.getElementById("image");
+
+        let count = 0;
+
+        function handleNoButton() {
+            let currentHeight = buttonYes.offsetHeight;
+            let currentWidth = buttonYes.offsetWidth;
+            let yesH = currentHeight + 15;
+            let yesW = currentWidth + 30;
+            
+            image.style.backgroundImage = `url("${urls[getRandomInt(urls.length)]}")`;
+
+            if (count < 5) {
+                count += 1;
+                buttonYes.style.height = `${yesH}px`;
+                buttonYes.style.width = `${yesW}px`;
+                buttonYes.style.fontSize = `${parseInt(window.getComputedStyle(buttonYes).fontSize) + 2}px`;
+            }
+
+            setTimeout(() => {
+                image.style.backgroundImage = 'url("https://i.pinimg.com/originals/aa/49/f7/aa49f7cebc78566c8a77fc79f2215eb7.jpg")';
+            }, 2000);
+        }
+
+        buttonNo.addEventListener("click", handleNoButton);
+        
+        buttonNo.addEventListener("touchend", (e) => {
+            e.preventDefault();
+            handleNoButton();
+        });
+
+        if (!('ontouchstart' in window)) {
+            buttonNo.addEventListener("mouseover", () => {
+                image.style.backgroundImage = 'url("https://tse3.mm.bing.net/th/id/OIP.LU0aTRCMNP_Pcwi3eJ2dMAAAAA?pid=ImgDet&w=192&h=192&c=7&dpr=1.3&o=7&rm=3")';
+            });
+
+            buttonNo.addEventListener("mouseleave", () => {
+                image.style.backgroundImage = 'url("https://i.pinimg.com/originals/aa/49/f7/aa49f7cebc78566c8a77fc79f2215eb7.jpg")';
+            });
+        }
+
+        function getRandomInt(max) {
+            return Math.floor(Math.random() * max);
+        }
+
+        buttonYes.addEventListener("click", function() {
+            document.body.innerHTML = `
+                <div id="papa">
+                    <div id="titulo" class="texto">
+                        ¡Sabia que dirias que si!
+                    </div>
+                    <div id="papa-question">
+                        <div class="question">
+                            <div id="image-row">
+                                <div id="image" style="width: 300px; height: 300px; background-image: url('https://th.bing.com/th/id/R.716377192db28caf4785e037fce39e5d?rik=2wlsWQ0PSLH5Ug&pid=ImgRaw&r=0');"></div>
+                            </div>
+                            <div class="texto success-message">Paso el 14 a las 5:00pm por ti preciosa ❤️</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+    });
+</script>
+</html>
